@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Special Message</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #ffe6f2;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            background-color: #ff4d94;
+            color: white;
+        }
+
+        #message {
+            display: none;
+            margin-top: 30px;
+            font-size: 28px;
+            color: #d6006b;
+        }
+    </style>
+</head>
+<body>
+
+    <button onclick="showMessage()">Click Here ❤️</button>
+
+    <div id="message">
+        You are very pretty baby girl ❤️<br><br>
+        Have a nice day 😊
+    </div>
+
+    <script>
+        function showMessage() {
+            document.getElementById("message").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
