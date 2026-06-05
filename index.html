@@ -37,23 +37,18 @@ body{
 .container{
     text-align:center;
     z-index:10;
+    width:90%;
+    max-width:700px;
 }
 
 .glass-card{
     display:none;
-    width:90%;
-    max-width:600px;
-
     background:rgba(255,255,255,0.15);
     backdrop-filter:blur(15px);
-
     border:1px solid rgba(255,255,255,0.3);
-
     border-radius:25px;
-    padding:30px;
-
+    padding:35px;
     box-shadow:0 8px 32px rgba(0,0,0,0.2);
-
     animation:popIn 1s ease;
 }
 
@@ -72,14 +67,11 @@ button{
     padding:18px 40px;
     border:none;
     border-radius:40px;
-    font-size:24px;
+    font-size:22px;
     cursor:pointer;
     color:white;
-
     background:linear-gradient(45deg,#ff4d94,#ff6ec7);
-
     box-shadow:0 8px 20px rgba(255,0,128,0.4);
-
     transition:.3s;
 }
 
@@ -87,16 +79,29 @@ button:hover{
     transform:scale(1.08);
 }
 
-#typing{
-    font-size:30px;
+#typing1,
+#typing2{
     color:#c70063;
     font-weight:bold;
-    line-height:1.6;
-    min-height:180px;
+    line-height:1.7;
+}
+
+#typing1{
+    font-size:34px;
+}
+
+#typing2{
+    font-size:30px;
+    min-height:200px;
+}
+
+.next-btn{
+    display:none;
+    margin-top:30px;
 }
 
 .teddy{
-    width:260px;
+    width:280px;
     margin-top:20px;
     border-radius:20px;
 }
@@ -104,7 +109,6 @@ button:hover{
 .heart{
     position:absolute;
     color:red;
-    font-size:28px;
     animation:floatUp 5s linear forwards;
 }
 
@@ -114,20 +118,19 @@ button:hover{
         opacity:1;
     }
     to{
-        transform:translateY(-900px);
+        transform:translateY(-1000px);
         opacity:0;
     }
 }
 
 .sparkle{
     position:absolute;
-    color:white;
     animation:twinkle 3s infinite;
 }
 
 @keyframes twinkle{
     0%,100%{
-        opacity:0.2;
+        opacity:.2;
     }
     50%{
         opacity:1;
@@ -157,25 +160,34 @@ button:hover{
             A small message for you 🌸
         </div>
 
-        <div id="typing"></div>
+        <div id="step1">
 
-        <img class="teddy"
-        src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+            <div id="typing1"></div>
+
+            <button
+                id="nextBtn"
+                class="next-btn"
+                onclick="showFinalMessage()">
+                Click Here To Know What I Want To Tell You ❤️
+            </button>
+
+        </div>
+
+        <div id="step2" style="display:none;">
+
+            <div id="typing2"></div>
+
+            <img
+                class="teddy"
+                src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+
+        </div>
 
     </div>
 
 </div>
 
 <script>
-
-const message =
-`Hey 😊
-
-Just wanted to tell you something...
-
-You are very pretty baby girl ❤️
-
-Hope you have an amazing day 🌸✨`;
 
 function startSurprise(){
 
@@ -185,22 +197,60 @@ function startSurprise(){
     launchConfetti();
     createHearts();
 
-    typeWriter();
-
-}
-
-function typeWriter(){
+    const firstMessage =
+    "Just wanted to tell you something... 😊";
 
     let i = 0;
 
     function type(){
 
-        if(i < message.length){
+        if(i < firstMessage.length){
 
-            document.getElementById("typing").innerHTML +=
-                message.charAt(i) === "\n"
-                ? "<br>"
-                : message.charAt(i);
+            document.getElementById("typing1").innerHTML +=
+            firstMessage.charAt(i);
+
+            i++;
+
+            setTimeout(type,70);
+
+        }else{
+
+            document.getElementById("nextBtn").style.display =
+            "inline-block";
+        }
+    }
+
+    type();
+}
+
+function showFinalMessage(){
+
+    document.getElementById("step1").style.display="none";
+    document.getElementById("step2").style.display="block";
+
+    confetti({
+        particleCount:250,
+        spread:180,
+        origin:{y:0.6}
+    });
+
+    const finalMessage =
+`You are very pretty baby girl ❤️
+
+Hope you have an amazing day 🌸
+
+I miss youuu!! 🥺❤️`;
+
+    let i = 0;
+
+    function type(){
+
+        if(i < finalMessage.length){
+
+            document.getElementById("typing2").innerHTML +=
+            finalMessage.charAt(i) === "\n"
+            ? "<br>"
+            : finalMessage.charAt(i);
 
             i++;
 
@@ -213,20 +263,20 @@ function typeWriter(){
 
 function launchConfetti(){
 
-    const duration = 4000;
+    const duration = 3000;
     const end = Date.now() + duration;
 
     (function frame(){
 
         confetti({
-            particleCount:4,
+            particleCount:3,
             angle:60,
             spread:70,
             origin:{x:0}
         });
 
         confetti({
-            particleCount:4,
+            particleCount:3,
             angle:120,
             spread:70,
             origin:{x:1}
@@ -246,13 +296,16 @@ function createHearts(){
         const heart=document.createElement("div");
 
         heart.classList.add("heart");
+
         heart.innerHTML="❤️";
 
-        heart.style.left=Math.random()*100+"vw";
+        heart.style.left=
+        Math.random()*100+"vw";
+
         heart.style.bottom="-50px";
 
         heart.style.fontSize=
-            Math.random()*20+20+"px";
+        (Math.random()*25+20)+"px";
 
         document.body.appendChild(heart);
 
@@ -261,10 +314,9 @@ function createHearts(){
         },5000);
 
     },300);
-
 }
 
-for(let i=0;i<50;i++){
+for(let i=0;i<60;i++){
 
     const sparkle=document.createElement("div");
 
@@ -272,14 +324,17 @@ for(let i=0;i<50;i++){
 
     sparkle.innerHTML="✨";
 
-    sparkle.style.left=Math.random()*100+"vw";
-    sparkle.style.top=Math.random()*100+"vh";
+    sparkle.style.left=
+    Math.random()*100+"vw";
+
+    sparkle.style.top=
+    Math.random()*100+"vh";
 
     sparkle.style.fontSize=
-        Math.random()*15+10+"px";
+    (Math.random()*15+10)+"px";
 
     sparkle.style.animationDelay=
-        Math.random()*3+"s";
+    Math.random()*3+"s";
 
     document.body.appendChild(sparkle);
 }
