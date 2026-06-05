@@ -1,47 +1,290 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Special Message</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin-top: 100px;
-            background-color: #ffe6f2;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        button {
-            padding: 15px 30px;
-            font-size: 20px;
-            cursor: pointer;
-            border: none;
-            border-radius: 10px;
-            background-color: #ff4d94;
-            color: white;
-        }
+<title>For Someone Special ❤️</title>
 
-        #message {
-            display: none;
-            margin-top: 30px;
-            font-size: 28px;
-            color: #d6006b;
-        }
-    </style>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffd1ff,#c2e9fb);
+    background-size:400% 400%;
+    animation:bgAnimation 15s ease infinite;
+}
+
+@keyframes bgAnimation{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    text-align:center;
+    z-index:10;
+}
+
+.glass-card{
+    display:none;
+    width:90%;
+    max-width:600px;
+
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,0.3);
+
+    border-radius:25px;
+    padding:30px;
+
+    box-shadow:0 8px 32px rgba(0,0,0,0.2);
+
+    animation:popIn 1s ease;
+}
+
+@keyframes popIn{
+    from{
+        opacity:0;
+        transform:scale(0.5);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+button{
+    padding:18px 40px;
+    border:none;
+    border-radius:40px;
+    font-size:24px;
+    cursor:pointer;
+    color:white;
+
+    background:linear-gradient(45deg,#ff4d94,#ff6ec7);
+
+    box-shadow:0 8px 20px rgba(255,0,128,0.4);
+
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#typing{
+    font-size:30px;
+    color:#c70063;
+    font-weight:bold;
+    line-height:1.6;
+    min-height:180px;
+}
+
+.teddy{
+    width:260px;
+    margin-top:20px;
+    border-radius:20px;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:28px;
+    animation:floatUp 5s linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-900px);
+        opacity:0;
+    }
+}
+
+.sparkle{
+    position:absolute;
+    color:white;
+    animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:0.2;
+    }
+    50%{
+        opacity:1;
+    }
+}
+
+.subtitle{
+    color:#6a006a;
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+</style>
 </head>
+
 <body>
 
-    <button onclick="showMessage()">Click Here ❤️</button>
+<div class="container">
 
-    <div id="message">
-        You are very pretty baby girl ❤️<br><br>
-        Have a nice day 😊
+    <button id="startBtn" onclick="startSurprise()">
+        Click Here ❤️
+    </button>
+
+    <div class="glass-card" id="card">
+
+        <div class="subtitle">
+            A small message for you 🌸
+        </div>
+
+        <div id="typing"></div>
+
+        <img class="teddy"
+        src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+
     </div>
 
-    <script>
-        function showMessage() {
-            document.getElementById("message").style.display = "block";
+</div>
+
+<script>
+
+const message =
+`Hey 😊
+
+Just wanted to tell you something...
+
+You are very pretty baby girl ❤️
+
+Hope you have an amazing day 🌸✨`;
+
+function startSurprise(){
+
+    document.getElementById("startBtn").style.display="none";
+    document.getElementById("card").style.display="block";
+
+    launchConfetti();
+    createHearts();
+
+    typeWriter();
+
+}
+
+function typeWriter(){
+
+    let i = 0;
+
+    function type(){
+
+        if(i < message.length){
+
+            document.getElementById("typing").innerHTML +=
+                message.charAt(i) === "\n"
+                ? "<br>"
+                : message.charAt(i);
+
+            i++;
+
+            setTimeout(type,60);
         }
-    </script>
+    }
+
+    type();
+}
+
+function launchConfetti(){
+
+    const duration = 4000;
+    const end = Date.now() + duration;
+
+    (function frame(){
+
+        confetti({
+            particleCount:4,
+            angle:60,
+            spread:70,
+            origin:{x:0}
+        });
+
+        confetti({
+            particleCount:4,
+            angle:120,
+            spread:70,
+            origin:{x:1}
+        });
+
+        if(Date.now() < end){
+            requestAnimationFrame(frame);
+        }
+
+    }());
+}
+
+function createHearts(){
+
+    setInterval(()=>{
+
+        const heart=document.createElement("div");
+
+        heart.classList.add("heart");
+        heart.innerHTML="❤️";
+
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.bottom="-50px";
+
+        heart.style.fontSize=
+            Math.random()*20+20+"px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },5000);
+
+    },300);
+
+}
+
+for(let i=0;i<50;i++){
+
+    const sparkle=document.createElement("div");
+
+    sparkle.classList.add("sparkle");
+
+    sparkle.innerHTML="✨";
+
+    sparkle.style.left=Math.random()*100+"vw";
+    sparkle.style.top=Math.random()*100+"vh";
+
+    sparkle.style.fontSize=
+        Math.random()*15+10+"px";
+
+    sparkle.style.animationDelay=
+        Math.random()*3+"s";
+
+    document.body.appendChild(sparkle);
+}
+
+</script>
 
 </body>
 </html>
